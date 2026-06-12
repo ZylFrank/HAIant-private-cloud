@@ -1,0 +1,24 @@
+[tool.black]
+line-length = 120
+target-version = ['py313']
+force-exclude = '''
+/(
+    \.git
+  | \.venv
+  | logs
+  | venv
+  | build
+  | dist
+  | __pycache__
+  | migrations
+)/
+'''
+extend-exclude = '''
+\.ipynb_checkpoints
+\.DS_Store
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 120
+multi_line_output = 3

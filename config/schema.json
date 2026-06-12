@@ -1,0 +1,374 @@
+{
+    "database": {
+        "name": "message_server",
+        "path": "message_server.db"
+    },
+    "tables": [
+        {
+            "name": "User",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "name",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "mac_addr",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "socket_id",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "status",
+                    "type": "TEXT",
+                    "nullable": false,
+                    "default": "offline"
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id", "mac_addr"]
+        },
+        {
+            "name": "Mobile_User",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "username",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "password",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "nickname",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "unique_id",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id", "unique_id"]
+        },
+        {
+            "name": "Message",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "source",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "target",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "context",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "status",
+                    "type": "TEXT",
+                    "nullable": false,
+                    "default": "unread"
+                },
+                {
+                    "name": "file_id",
+                    "type": "INTEGER",
+                    "nullable": true
+                },
+                {
+                    "name": "is_verify",
+                    "type": "BOOLEAN",
+                    "default": false
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id"]
+        },
+        {
+            "name": "File",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "origin_name",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "filename",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "size",
+                    "type": "INTEGER",
+                    "nullable": false
+                },
+                {
+                    "name": "origin_path",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "progress",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "default": 0
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id"]
+        },
+        {
+            "name": "Team",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "name",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id"]
+        },
+        {
+            "name": "User_Team",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "user_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "User",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "team_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "Team",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id"]
+        },
+        {
+            "name": "Team_Message",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "team_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "Team",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "user_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "User",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "context",
+                    "type": "TEXT",
+                    "nullable": false
+                },
+                {
+                    "name": "file_id",
+                    "type": "INTEGER",
+                    "nullable": true,
+                    "foreign": {
+                        "to": "id",
+                        "table": "File",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id", "team_id"]
+        },
+        {
+            "name": "Team_Message_Read",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "team_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "Team",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "team_message_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "Team_Message",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "user_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "User",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id", "team_message_id", "user_id"]
+        },
+        {
+            "name": "Friendship",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INTEGER",
+                    "primary_key": true,
+                    "autoincrement": true
+                },
+                {
+                    "name": "master_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "User",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "user_id",
+                    "type": "INTEGER",
+                    "nullable": false,
+                    "foreign": {
+                        "to": "id",
+                        "table": "User",
+                        "on_delete": "CASCADE"
+                    }
+                },
+                {
+                    "name": "remark_name",
+                    "type": "TEXT",
+                    "nullable": true
+                },
+                {
+                    "name": "created_at",
+                    "type": "TIMESTAMP",
+                    "default": "CURRENT_TIMESTAMP"
+                }
+            ],
+            "indexes": ["id", "master_id", "user_id"]
+        }
+    ]
+}
